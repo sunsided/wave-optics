@@ -16,6 +16,10 @@ Run `task ci` before you propose a change. It needs [Task](https://taskfile.dev/
 - Tests compare with analytic ground truth first. A result that misses its tolerance by orders of magnitude is a bug; do not loosen the tolerance.
 - Every linear operator has a test that its adjoint is exact.
 
+## Patents
+
+Every method has an entry in `PATENTS.md`. Add one before you implement a new method. Nothing with the status "Review required" or "On hold" is released, and a Cargo feature does not change that.
+
 ## Commits
 
 Subjects use the imperative mood ("Add the angular spectrum propagator"), up to 72 characters. The body explains why.

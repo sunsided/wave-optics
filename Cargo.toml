@@ -1,16 +1,20 @@
 [package]
 name = "wave-optics"
 description = "Scalar wave propagation of sampled complex fields: Fresnel, Fraunhofer and angular spectrum diffraction with exact adjoints"
-version = "0.0.0"
+version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
 authors = ["Markus Mayer <widemeadows@gmail.com>"]
+exclude = ["Taskfile.dist.yaml", "_typos.toml", "clippy.toml", "deny.toml", "rustfmt.toml"]
 license = "EUPL-1.2 OR MIT OR Apache-2.0"
 readme = "README.md"
 keywords = ["optics", "diffraction", "fresnel", "holography", "physics"]
 categories = ["science", "mathematics", "simulation"]
 
 [dependencies]
+num-complex = "0.4.6"
+num-traits = "0.2"
+rustfft = "6.4"
 
 [lints.rust]
 missing_docs = "warn"
@@ -18,4 +22,18 @@ unsafe_code = "forbid"
 
 [lints.clippy]
 pedantic = { level = "warn", priority = -1 }
+mod_module_files = "deny"
 missing_docs_in_private_items = "warn"
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+undocumented_unsafe_blocks = "warn"
+multiple_unsafe_ops_per_block = "warn"
+cognitive_complexity = "warn"
+
+[lints.rustdoc]
+broken_intra_doc_links = "deny"
+private_intra_doc_links = "allow"
+
+# The tests transform large grids; opt-level 2 keeps overflow checks and debug assertions.
+[profile.test]
+opt-level = 2
