@@ -1,0 +1,3 @@
+# Vector instructions make the FFT in the browser much faster. All current browsers have them.
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "target-feature=+simd128"]

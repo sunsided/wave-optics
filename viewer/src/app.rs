@@ -1,5 +1,7 @@
 //! The window: controls on the left, pictures on the right.
 
+use std::sync::Arc;
+
 use eframe::egui::{
     self, Align2, Color32, ColorImage, FontId, Frame, Rect, RichText, Sense, Slider, Stroke,
     TextureHandle, TextureOptions, Ui, Vec2, pos2, vec2,
@@ -8,7 +10,8 @@ use eframe::egui::{
 use crate::colour::{Exposure, Light, hue, peak, spectral};
 use crate::profile::{self, short};
 use crate::scene::{PITCH, SIZE, Scene, Shape, WAVELENGTHS, focal_length, furthest};
-use crate::simulation::{SCREEN_BANDS, STEPS, Screen, SideView, Source, distance};
+use crate::side_view::{STEPS, SideView, distance};
+use crate::simulation::{Screen, Source};
 use crate::theme;
 
 /// Seconds that the screen needs to travel through the whole scene.
@@ -42,7 +45,7 @@ pub struct Viewer {
     /// Columns of the side view, one after the other.
     columns: Vec<Light>,
     /// The light right behind the object.
-    sources: Vec<Source>,
+    sources: Arc<Vec<Source>>,
     /// The light on the screen.
     screen: Option<Screen>,
     /// The scene and distance that `screen` shows.
@@ -75,7 +78,7 @@ impl Viewer {
             zoom: 2.5,
             side: None,
             columns: vec![[0.0; 3]; STEPS * SIZE],
-            sources: Vec::new(),
+            sources: Arc::default(),
             screen: None,
             shown: None,
             side_texture: texture("side"),
@@ -113,17 +116,16 @@ impl Viewer {
 
         // The old side view stays until the new one covers it.
         if scene_changed {
-            self.side = Some(SideView::start(self.scene, ctx.clone()));
-            self.sources = self
-                .checked(Source::all(&self.scene, SCREEN_BANDS))
-                .unwrap_or_default();
+            let sources = self.checked(Source::all(&self.scene)).unwrap_or_default();
+            self.sources = Arc::new(sources);
+            self.side = Some(SideView::start(Arc::clone(&self.sources), ctx.clone()));
         }
         if screen_changed {
             self.screen = self.checked(Screen::new(&self.sources, self.z));
         }
 
         let mut side_changed = scene_changed;
-        for column in self.side.iter().flat_map(SideView::finished) {
+        for column in self.side.iter_mut().flat_map(SideView::finished) {
             let start = column.step * SIZE;
             self.columns[start..start + SIZE].copy_from_slice(&column.light);
             side_changed = true;

@@ -13,6 +13,11 @@ eframe = { version = "0.38", default-features = false, features = ["default_font
 num-complex = "0.4.6"
 wave-optics = { path = ".." }
 
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen-futures = "0.4"
+# Only to switch on the vector instructions, which .cargo/config.toml allows.
+rustfft = { version = "6.4", default-features = false, features = ["wasm_simd"] }
+
 [dev-dependencies]
 egui_kittest = { version = "0.38", features = ["eframe", "wgpu"] }
 image = { version = "0.25", default-features = false, features = ["png"] }

@@ -35,6 +35,24 @@ tasks:
     cmds:
       - cargo run --release {{.CLI_ARGS}}
 
+  web:build:
+    desc: Build the viewer for the browser into viewer/dist/
+    dir: viewer
+    preconditions: &web
+      - sh: command -v trunk
+        msg: "trunk not found: cargo install --locked trunk"
+      - sh: rustup target list --installed | grep -q wasm32-unknown-unknown
+        msg: "target missing: rustup target add wasm32-unknown-unknown"
+    cmds:
+      - trunk build --release {{.CLI_ARGS}}
+
+  web:serve:
+    desc: Serve the viewer for the browser at http://127.0.0.1:8080
+    dir: viewer
+    preconditions: *web
+    cmds:
+      - trunk serve --release {{.CLI_ARGS}}
+
   viewer:check:
     desc: Format check, Clippy and tests of the viewer
     dir: viewer

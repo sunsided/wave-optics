@@ -4,6 +4,7 @@ mod app;
 mod colour;
 mod profile;
 mod scene;
+mod side_view;
 mod simulation;
 mod theme;
 

@@ -3159,6 +3159,8 @@ dependencies = [
  "egui_kittest",
  "image",
  "num-complex",
+ "rustfft",
+ "wasm-bindgen-futures",
  "wave-optics",
 ]
 
