@@ -1,0 +1,83 @@
+# https://taskfile.dev
+version: '3'
+
+tasks:
+  default:
+    cmds:
+      - task --list --sort=none
+    silent: true
+
+  test:
+    desc: Run unit and integration tests, then doctests
+    cmds:
+      - cargo test --all-targets {{.CLI_ARGS}}
+      - cargo test --doc
+
+  fmt:
+    desc: Format all Rust sources
+    cmds:
+      - cargo fmt --all
+
+  fmt:check:
+    desc: Check formatting without modifying files
+    cmds:
+      - cargo fmt --all --check
+
+  lint:
+    desc: Run all linters
+    cmds:
+      - task: lint:clippy
+      - task: lint:separators
+      - task: lint:readme
+      - task: lint:typos
+
+  lint:clippy:
+    desc: Clippy (pedantic, warnings as errors)
+    cmds:
+      - cargo clippy --all-targets -- -D warnings
+
+  lint:separators:
+    desc: Fail on `// ----` style separator comments (split the file into modules instead)
+    cmds:
+      - "! grep -rnE --include='*.rs' --exclude-dir=target --exclude-dir=.git '^[[:space:]]*//+[[:space:]]*[-=*#~_/]{4,}' ."
+
+  lint:readme:
+    desc: Fail on relative links in the README (crates.io needs absolute URLs)
+    cmds:
+      - |
+        if grep -noE '(\]\(|src=")[^)"]*' README.md | grep -vE ':(\]\(|src=")(https?://|#|mailto:)'; then
+          echo "use absolute URLs for these links"
+          exit 1
+        fi
+
+  lint:typos:
+    desc: Spell-check code and docs
+    cmds:
+      - typos
+
+  doc:
+    desc: Build docs including private items, warnings as errors
+    env:
+      RUSTDOCFLAGS: -D warnings
+    cmds:
+      - cargo doc --no-deps --document-private-items
+
+  deny:
+    desc: Check advisories, licenses, bans and sources
+    cmds:
+      - cargo deny check
+
+  reuse:
+    desc: Check that every file has licensing information
+    cmds:
+      - uvx reuse lint --quiet
+
+  ci:
+    desc: Run every check
+    cmds:
+      - task: fmt:check
+      - task: lint
+      - task: doc
+      - task: test
+      - task: deny
+      - task: reuse
