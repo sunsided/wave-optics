@@ -5,10 +5,10 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
 authors = ["Markus Mayer <widemeadows@gmail.com>"]
-exclude = ["Taskfile.dist.yaml", "_typos.toml", "clippy.toml", "deny.toml", "rustfmt.toml"]
+exclude = ["docs", "Taskfile.dist.yaml", "_typos.toml", "clippy.toml", "deny.toml", "rustfmt.toml"]
 license = "EUPL-1.2 OR MIT OR Apache-2.0"
 readme = "README.md"
-keywords = ["optics", "diffraction", "fresnel", "holography", "physics"]
+keywords = ["optics", "diffraction", "fresnel", "fourier-optics", "physics"]
 categories = ["science", "mathematics", "simulation"]
 
 [dependencies]
