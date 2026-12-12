@@ -19,6 +19,17 @@ fn main() -> Result<(), wave_optics::Error> {
 }
 ```
 
+## Who this is for
+
+Use this crate if you want to know how light, or another wave, looks after it has passed an opening or an element and travelled some distance:
+
+- **Optics and laser work:** estimate the focus of a lens, the spread of a beam, or the pattern behind a pinhole, slit or grating before you build the setup.
+- **Computational imaging:** use the propagators as the measurement model in lensless imaging, digital holography or phase retrieval. The exact adjoints give correct gradients for iterative reconstruction, for example with [phase-retrieval](https://github.com/sunsided/phase-retrieval).
+- **Test data:** simulate what a sensor would record, with known ground truth, to test a reconstruction algorithm.
+- **Teaching:** show diffraction, the Talbot effect or the Poisson spot with a few lines of code, or with the viewer.
+
+It is not the right tool for designing lenses by ray tracing, for polarization, or for structures about as small as the wavelength. Those need a ray tracer or a solver for Maxwell's equations.
+
 ## Examples
 
 Run them in a clone of the [repository](https://github.com/sunsided/wave-optics), with `task run` or with `cargo run --release --example <name>`. They print to the terminal.
@@ -29,9 +40,15 @@ Run them in a clone of the [repository](https://github.com/sunsided/wave-optics)
 | `lens` | how to build a lens, or any other element, from a function |
 | `talbot_carpet` | a grating that copies itself through empty space |
 
+| `airy_disc` | `lens` |
+|---|---|
+| ![Output of airy_disc](https://raw.githubusercontent.com/sunsided/wave-optics/main/docs/airy_disc.png) | ![Output of lens](https://raw.githubusercontent.com/sunsided/wave-optics/main/docs/lens.png) |
+
+![Output of talbot_carpet](https://raw.githubusercontent.com/sunsided/wave-optics/main/docs/talbot_carpet.png)
+
 ## Viewer
 
-`task run:viewer` opens a window in which you move a screen through the light behind holes, slits, a grating or a disc, in white light or a single colour. It is a separate package in `viewer/`, needs Rust 1.95 and is not part of the published crate.
+**[Try it in the browser](https://sunsided.github.io/wave-optics/)**, or run `task run:viewer`. It opens a window in which you move a screen through the light behind holes, slits, a grating or a disc, in white light or a single colour. It is a separate package in `viewer/`, needs Rust 1.95 and is not part of the published crate. The browser has only one core for the work, so it shows white light with fewer wavelengths.
 
 | Talbot effect | Poisson spot | Phase in front of a focus |
 |---|---|---|
