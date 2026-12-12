@@ -7,6 +7,48 @@ tasks:
       - task --list --sort=none
     silent: true
 
+  run:
+    desc: 'Run an example by name: task run -- airy_disc (without a name: list them)'
+    cmds:
+      - '{{if .CLI_ARGS}}cargo run --release --example {{.CLI_ARGS}}{{else}}task --list | grep -F "run:"{{end}}'
+    silent: true
+
+  run:airy_disc:
+    desc: "Example: focus of a telescope: the Airy pattern"
+    cmds:
+      - cargo run --release --example airy_disc
+
+  run:lens:
+    desc: "Example: light behind a lens"
+    cmds:
+      - cargo run --release --example lens
+
+  run:talbot_carpet:
+    desc: "Example: a grating that copies itself"
+    cmds:
+      - cargo run --release --example talbot_carpet
+
+  run:viewer:
+    desc: Open the interactive viewer
+    aliases: [viewer]
+    dir: viewer
+    cmds:
+      - cargo run --release {{.CLI_ARGS}}
+
+  viewer:check:
+    desc: Format check, Clippy and tests of the viewer
+    dir: viewer
+    cmds:
+      - cargo fmt --check
+      - cargo clippy --all-targets -- -D warnings
+      - cargo test --quiet
+
+  viewer:pictures:
+    desc: Render the pictures of the README into docs/ (needs a graphics adapter)
+    dir: viewer
+    cmds:
+      - cargo test --test pictures -- --ignored
+
   test:
     desc: Run unit and integration tests, then doctests
     cmds:
@@ -79,5 +121,6 @@ tasks:
       - task: lint
       - task: doc
       - task: test
+      - task: viewer:check
       - task: deny
       - task: reuse

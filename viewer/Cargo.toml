@@ -1,0 +1,37 @@
+[package]
+name = "wave-optics-viewer"
+description = "Interactive window into the wave-optics crate"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+authors = ["Markus Mayer <widemeadows@gmail.com>"]
+license = "EUPL-1.2 OR MIT OR Apache-2.0"
+publish = false
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "wgpu", "wayland", "x11"] }
+num-complex = "0.4.6"
+wave-optics = { path = ".." }
+
+[dev-dependencies]
+egui_kittest = { version = "0.38", features = ["eframe", "wgpu"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+mod_module_files = "deny"
+missing_docs_in_private_items = "warn"
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+# Pixels and colours convert between small integers and floats all the time.
+cast_possible_truncation = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+
+# An unoptimized FFT is too slow for an interactive window.
+[profile.dev]
+opt-level = 2

@@ -2,6 +2,8 @@
 
 Scalar diffraction of sampled, complex two-dimensional fields in free space, built on the FFT.
 
+![White light behind a hexagonal hole with a lens: a star with six arms in the focus](https://raw.githubusercontent.com/sunsided/wave-optics/main/docs/star.png)
+
 ```rust
 use num_complex::Complex;
 use wave_optics::{Grid, Propagator, aperture};
@@ -16,6 +18,26 @@ fn main() -> Result<(), wave_optics::Error> {
     Ok(())
 }
 ```
+
+## Examples
+
+Run them in a clone of the [repository](https://github.com/sunsided/wave-optics), with `task run` or with `cargo run --release --example <name>`. They print to the terminal.
+
+| Example | Shows |
+|---|---|
+| `airy_disc` | how small a telescope can focus a star |
+| `lens` | how to build a lens, or any other element, from a function |
+| `talbot_carpet` | a grating that copies itself through empty space |
+
+## Viewer
+
+`task run:viewer` opens a window in which you move a screen through the light behind holes, slits, a grating or a disc, in white light or a single colour. It is a separate package in `viewer/`, needs Rust 1.95 and is not part of the published crate.
+
+| Talbot effect | Poisson spot | Phase in front of a focus |
+|---|---|---|
+| ![Light behind a grating](https://raw.githubusercontent.com/sunsided/wave-optics/main/docs/talbot.png) | ![Light behind a disc](https://raw.githubusercontent.com/sunsided/wave-optics/main/docs/poisson.png) | ![Phase of the light behind a lens](https://raw.githubusercontent.com/sunsided/wave-optics/main/docs/phase.png) |
+
+The light in the viewer is simulated, colours and contrast are processed for the screen.
 
 ## Propagators
 
